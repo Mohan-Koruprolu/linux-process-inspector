@@ -10,6 +10,10 @@ Milestone 1 lists processes; milestone 2 inspects a PID and displays its parent
 PID. Milestones 3–4 add diagnostics, resource values, JSON reports, logging,
 and packaging.
 
+The repository also includes a filesystem health inspector for disk capacity,
+inode usage, file metadata, hard links, symbolic links, and mount status. See
+[docs/filesystem-inspection.md](docs/filesystem-inspection.md).
+
 ## Installation and usage
 
 Python 3.10+ is required. From the repository root:
@@ -50,6 +54,7 @@ Install the reusable command with:
 ```bash
 python3 -m pip install .
 process-inspector 1234 --diagnose --json
+python3 -m src.filesystem_inspector . --json --report filesystem.json
 ```
 
 ## Testing
