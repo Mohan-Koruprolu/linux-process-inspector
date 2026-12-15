@@ -29,3 +29,17 @@ lsof --> DeletedFileDetector --> ProcessCorrelator --> ProcessInspector
 
 The `df` and `du` measurements remain separate so a discrepancy is visible
 without incorrectly attributing all unaccounted space to deleted-open files.
+
+## Permission audit flow
+
+```text
+os.scandir + os.lstat --> FilesystemScanner --> FileMetadata
+                                                |
+                                  PermissionAnalyzer
+                                                |
+                                      AuditReport
+```
+
+The scanner does not follow symbolic links. The analyzer evaluates POSIX mode
+bits and optional expected UID/GID sets, while preserving numeric ownership
+when local name databases cannot resolve an ID.
