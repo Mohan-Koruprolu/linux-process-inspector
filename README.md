@@ -19,6 +19,10 @@ directory usage, detects deleted-open files through `lsof`, and correlates
 those files with the existing process inspector. See
 [docs/disk-reconciliation.md](docs/disk-reconciliation.md).
 
+The permission auditor scans a directory tree for risky permission bits,
+unexpected ownership, special bits, broken links, and inaccessible paths. See
+[docs/permission-auditing.md](docs/permission-auditing.md).
+
 ## Installation and usage
 
 Python 3.10+ is required. From the repository root:
@@ -61,6 +65,7 @@ python3 -m pip install .
 process-inspector 1234 --diagnose --json
 python3 -m src.filesystem_inspector . --json --report filesystem.json
 python3 -m src.disk_reconciler /var/log --json --report reconciliation.json
+python3 -m src.permission_auditor ./app --json --report permissions.json
 ```
 
 ## Testing
