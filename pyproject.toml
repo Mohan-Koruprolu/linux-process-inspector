@@ -10,6 +10,7 @@ requires-python = ">=3.10"
 
 [project.scripts]
 process-inspector = "src.process_inspector:main"
+disk-reconciler = "src.disk_reconciler:main"
 
 [tool.setuptools.packages.find]
 include = ["src*"]
