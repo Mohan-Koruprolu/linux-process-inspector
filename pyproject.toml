@@ -1,0 +1,15 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "linux-process-inspector"
+version = "1.0.0"
+description = "Cross-platform process inspection and diagnostics for Linux and macOS"
+requires-python = ">=3.10"
+
+[project.scripts]
+process-inspector = "src.process_inspector:main"
+
+[tool.setuptools.packages.find]
+include = ["src*"]
