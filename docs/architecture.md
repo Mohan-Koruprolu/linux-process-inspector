@@ -17,3 +17,15 @@ Linux exposes one directory per process under `/proc`. The status file contains
 between directory discovery and file reading, so listing treats that race as a
 skipped record. State codes `Z` and `D` become diagnostic warnings. macOS does
 not provide Linux procfs; it uses `ps` for the same metadata and resources.
+
+## Disk reconciliation flow
+
+```text
+df  --> DiskUsageCollector -----\
+                                  ReconciliationEngine --> terminal / JSON report
+du  --> DirectoryUsageCollector -/
+lsof --> DeletedFileDetector --> ProcessCorrelator --> ProcessInspector
+```
+
+The `df` and `du` measurements remain separate so a discrepancy is visible
+without incorrectly attributing all unaccounted space to deleted-open files.
