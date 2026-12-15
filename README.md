@@ -14,6 +14,11 @@ The repository also includes a filesystem health inspector for disk capacity,
 inode usage, file metadata, hard links, symbolic links, and mount status. See
 [docs/filesystem-inspection.md](docs/filesystem-inspection.md).
 
+The disk reconciliation tool compares `df` filesystem usage with `du`
+directory usage, detects deleted-open files through `lsof`, and correlates
+those files with the existing process inspector. See
+[docs/disk-reconciliation.md](docs/disk-reconciliation.md).
+
 ## Installation and usage
 
 Python 3.10+ is required. From the repository root:
@@ -55,6 +60,7 @@ Install the reusable command with:
 python3 -m pip install .
 process-inspector 1234 --diagnose --json
 python3 -m src.filesystem_inspector . --json --report filesystem.json
+python3 -m src.disk_reconciler /var/log --json --report reconciliation.json
 ```
 
 ## Testing
