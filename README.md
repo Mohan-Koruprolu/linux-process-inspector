@@ -1,5 +1,7 @@
 # Linux Process Inspector
 
+**[Engineering handbook: beginner to expert, architecture diagrams, runbooks and interview guide](docs/engineering-handbook.md)**
+
 A small terminal application for discovering and inspecting processes. It is
 Linux-first and also supports macOS through the native `ps` command.
 
